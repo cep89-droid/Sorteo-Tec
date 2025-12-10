@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sorteo de Turnos</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    button { padding: 10px 20px; font-size: 16px; cursor: pointer; margin-top: 10px; }
+    #resultado { margin-top: 20px; font-size: 22px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h2>Sorteo de Turnos – Cobranza Temprana</h2>
+  <p>Presiona el botón para obtener tu turno. Solo puedes obtener un resultado una vez.</p>
+  <button id="btn">Obtener turno</button>
+  <div id="resultado"></div>
+
+  <script>
+    let disponibles = [24, 24, 24, 31, 31];
+
+    document.getElementById('btn').addEventListener('click', function() {
+      if (disponibles.length === 0) {
+        document.getElementById('resultado').innerText = "Ya no hay más turnos disponibles.";
+        return;
+      }
+      const index = Math.floor(Math.random() * disponibles.length);
+      const valor = disponibles[index];
+      disponibles.splice(index, 1);
+      document.getElementById('resultado').innerText = "Tu turno asignado es: " + valor;
+      document.getElementById('btn').disabled = true;
+    });
+  </script>
+</body>
+</html>
